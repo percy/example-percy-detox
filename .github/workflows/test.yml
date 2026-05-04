@@ -1,5 +1,7 @@
-name: Validate
-on: [push, pull_request]
+name: Tests
+on:
+  push:
+  pull_request:
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -8,9 +10,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: package.json parses
-        run: node -e "require('./package.json')"
-      - name: detox config parses
+          cache: 'npm'
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+      - name: Lint
+        run: npx eslint --ignore-path .gitignore .
+      - name: Detox config parses
         run: node -e "require('./detox.config.js')"
       - name: Shell scripts are executable
         run: test -x scripts/upload-apk-to-browserstack.sh
+      - name: TypeScript compiles
+        run: npx tsc --noEmit -p .

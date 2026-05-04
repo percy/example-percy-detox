@@ -23,6 +23,11 @@ target 'PercyDetoxApp' do
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
 
+  # Detox iOS — required for `detox test --configuration ios.sim.debug`.
+  # Pulls Detox's instrumentation shim into the app binary so the local-simulator
+  # driver can attach. Note: BrowserStack iOS is not supported by Detox itself.
+  pod 'Detox', :path => '../node_modules/detox'
+
   target 'PercyDetoxAppTests' do
     inherit! :complete
     # Pods for testing
