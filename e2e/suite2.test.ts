@@ -12,7 +12,6 @@ describe('Percy × Detox — goodbye flow', () => {
     await expect(element(by.text('Goodbye, World!!!'))).toBeVisible();
     await percyScreenshot(device, 'Goodbye state', {
       testCase: 'suite2',
-      ignoreRegionIds: ['welcome'],
     });
   });
 });

@@ -26,13 +26,6 @@ module.exports = {
         'cd android && ./gradlew assembleDebug assembleAndroidTest -DtestBuildType=debug && cd ..',
       reversePorts: [8081],
     },
-    'android.cloud': {
-      type: 'android.cloud',
-      // `app` and `appClient` are bs:// URLs injected by
-      // scripts/write-cloud-config.js after upload to BrowserStack.
-      app: process.env.BS_APP_URL || 'bs://PLACEHOLDER_APP',
-      appClient: process.env.BS_TEST_URL || 'bs://PLACEHOLDER_TEST',
-    },
     'ios.debug': {
       type: 'ios.app',
       binaryPath:
@@ -49,13 +42,9 @@ module.exports = {
       device: {avdName: 'Pixel_7_API_34'},
       reversePorts: [8081],
     },
-    'browserstack.android': {
-      type: 'android.cloud',
-      device: {name: 'Samsung Galaxy S22 Ultra', osVersion: '12.0'},
-    },
     simulator: {
       type: 'ios.simulator',
-      device: {type: 'iPhone 14 Pro'},
+      device: {type: process.env.DETOX_IOS_DEVICE || 'iPhone 15'},
     },
   },
   configurations: {
@@ -66,20 +55,6 @@ module.exports = {
     'ios.sim.debug': {
       device: 'simulator',
       app: 'ios.debug',
-    },
-    'android.cloud.debug': {
-      device: 'browserstack.android',
-      app: 'android.cloud',
-      cloudAuthentication: {
-        username: process.env.BROWSERSTACK_USERNAME,
-        accessKey: process.env.BROWSERSTACK_ACCESS_KEY,
-      },
-      session: {
-        server: 'wss://detox.browserstack.com/init',
-        name: process.env.BS_SESSION_NAME || 'example-percy-detox',
-        build: process.env.BS_BUILD_NAME || 'example-percy-detox-local',
-        project: 'example-percy-detox',
-      },
     },
   },
 };

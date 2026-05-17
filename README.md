@@ -2,7 +2,7 @@
 
 Example app demonstrating Percy's [Detox](https://wix.github.io/Detox/) integration via [`@percy/detox`](https://github.com/percy/percy-detox).
 
-A small React Native welcome → hello / world / goodbye app with `testID`s on every interactive element. Built from the stock `@react-native-community/cli init --version 0.74.5` scaffold with Detox 20.38 wired up.
+A small React Native welcome → hello / world / goodbye app with `testID`s on every interactive element. Built from the stock `@react-native-community/cli init --version 0.74.5` scaffold with Detox wired up.
 
 ## Detox Tutorial
 
@@ -13,8 +13,10 @@ spend time introducing Detox concepts.
 
 The tutorial also assumes you have [Node 18+ with
 npm](https://nodejs.org/en/download/),
-[git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git), JDK 17,
-Android SDK 34, and an Android emulator named `Pixel_7_API_34` available on your machine.
+[git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git), and one of:
+
+- **Android:** JDK 17, Android SDK 34, and an Android emulator named `Pixel_7_API_34`.
+- **iOS** (macOS only): Xcode 15+, CocoaPods, and an iOS Simulator (defaults to `iPhone 15`; override with `DETOX_IOS_DEVICE`).
 
 ### Step 1
 
@@ -24,7 +26,16 @@ Clone the example application and install dependencies:
 $ git clone https://github.com/percy/example-percy-detox.git
 $ cd example-percy-detox
 $ npm install --legacy-peer-deps
+```
+
+Then build for your platform of choice:
+
+```bash
+# Android
 $ npm run build:android
+
+# iOS (macOS only — install CocoaPods first: `cd ios && pod install && cd ..`)
+$ npm run build:ios
 ```
 
 The example app and its tests will now be ready to go.
@@ -63,7 +74,12 @@ Check out a new branch for your work in this tutorial (we'll call this branch
 
 ``` shell
 $ git checkout -b tutorial-example
+
+# Android
 $ npx percy app:exec -- npm run test:android
+
+# or iOS
+$ npx percy app:exec -- npm run test:ios
 ```
 
 This will run the app's Detox tests, which contain calls to create Percy snapshots. The snapshots
@@ -96,7 +112,7 @@ $ git commit -am "Bold welcome text"
 Run the tests with snapshots again:
 
 ``` shell
-$ npx percy app:exec -- npm run test:android
+$ npx percy app:exec -- npm run test:android   # or: npm run test:ios
 ```
 
 This will run the tests again and take new snapshots of our modified application. The new snapshots

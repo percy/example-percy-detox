@@ -17,7 +17,5 @@ jobs:
         run: npx eslint --ignore-path .gitignore .
       - name: Detox config parses
         run: node -e "require('./detox.config.js')"
-      - name: Shell scripts are executable
-        run: test -x scripts/upload-apk-to-browserstack.sh
       - name: TypeScript compiles
         run: npx tsc --noEmit -p .
