@@ -6,10 +6,13 @@
   "license": "MIT",
   "scripts": {
     "android": "react-native run-android",
+    "ios": "react-native run-ios",
     "start": "react-native start",
     "build:android": "detox build --configuration android.emu.debug",
+    "build:ios": "detox build --configuration ios.sim.debug",
     "build:cloud": "detox build --configuration android.cloud.debug",
     "test:android": "detox test --configuration android.emu.debug",
+    "test:ios": "detox test --configuration ios.sim.debug",
     "test:cloud": "detox test --configuration android.cloud.debug"
   },
   "dependencies": {

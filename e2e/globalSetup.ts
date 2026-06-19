@@ -1,4 +1,4 @@
-import { globalSetup } from 'detox/runners/jest';
+import {globalSetup} from 'detox/runners/jest';
 
 export default async function customGlobalSetup() {
   await globalSetup();

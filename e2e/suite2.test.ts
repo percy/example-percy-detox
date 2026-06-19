@@ -1,6 +1,5 @@
-import { by, device, element, expect } from 'detox';
+import {by, device, element, expect} from 'detox';
 
-// eslint-disable-next-line @typescript-eslint/no-var-requires
 const percyScreenshot = require('@percy/detox');
 
 describe('Percy × Detox — goodbye flow', () => {
@@ -13,7 +12,7 @@ describe('Percy × Detox — goodbye flow', () => {
     await expect(element(by.text('Goodbye, World!!!'))).toBeVisible();
     await percyScreenshot(device, 'Goodbye state', {
       testCase: 'suite2',
-      ignoreRegionIds: ['welcome']
+      ignoreRegionIds: ['welcome'],
     });
   });
 });

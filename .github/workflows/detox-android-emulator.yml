@@ -1,0 +1,84 @@
+name: Detox on Android emulator (real Percy build)
+on:
+  workflow_dispatch:
+    inputs:
+      avd-api-level:
+        description: 'Android API level'
+        required: false
+        default: '34'
+        type: string
+  schedule:
+    # Nightly at 04:00 UTC — confirms the SDK still produces real Percy builds.
+    - cron: '0 4 * * *'
+
+jobs:
+  e2e:
+    name: Build APK + run Detox + capture Percy
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      # AVD creation is expensive — cache the snapshot so subsequent runs boot in seconds.
+      - name: Cache AVD
+        uses: actions/cache@v4
+        id: avd-cache
+        with:
+          path: |
+            ~/.android/avd/*
+            ~/.android/adb*
+          key: avd-${{ inputs.avd-api-level || '34' }}
+
+      - name: Create AVD and generate snapshot for caching
+        if: steps.avd-cache.outputs.cache-hit != 'true'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ inputs.avd-api-level || '34' }}
+          arch: x86_64
+          target: google_apis
+          avd-name: Pixel_7_API_34
+          force-avd-creation: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: false
+          script: echo "Generated AVD snapshot for caching."
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Build Android APKs (debug + androidTest)
+        run: npm run build:android
+
+      - name: Run Detox tests under Percy
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          PERCY_TOKEN: ${{ secrets.PERCY_TOKEN }}
+        with:
+          api-level: ${{ inputs.avd-api-level || '34' }}
+          arch: x86_64
+          target: google_apis
+          avd-name: Pixel_7_API_34
+          force-avd-creation: false
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: npx percy app:exec -- npm run test:android
+
+      - name: Upload Detox artifacts on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: detox-artifacts
+          path: |
+            artifacts
+            android/app/build/outputs/logs

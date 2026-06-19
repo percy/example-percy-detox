@@ -1,16 +1,16 @@
 /** @type {import('jest').Config} */
 module.exports = {
   maxWorkers: 1,
-  globalSetup: "./globalSetup.ts",
-  globalTeardown: "detox/runners/jest/globalTeardown",
-  testEnvironment: "detox/runners/jest/testEnvironment",
-  setupFilesAfterEnv: ["./setup.ts"],
-  testRunner: "jest-circus/runner",
+  globalSetup: './globalSetup.ts',
+  globalTeardown: 'detox/runners/jest/globalTeardown',
+  testEnvironment: 'detox/runners/jest/testEnvironment',
+  setupFilesAfterEnv: ['./setup.ts'],
+  testRunner: 'jest-circus/runner',
   testTimeout: 600000,
-  testMatch: ["**/*.test.ts"],
+  testMatch: ['**/*.test.ts'],
   transform: {
-    "\\.tsx?$": "ts-jest"
+    '\\.tsx?$': 'ts-jest',
   },
-  reporters: ["detox/runners/jest/reporter"],
-  verbose: true
+  reporters: ['detox/runners/jest/reporter'],
+  verbose: true,
 };
